@@ -1,0 +1,32 @@
+[
+  {
+    "_id": {
+      "$oid": "6b13bc9b7c3353618aa4609e"
+    },
+    "version": "20261205_072501",
+    "duration_sec": 77.84,
+    "data_loaded_at": "2026-12-05 07:20 UTC",
+    "anomaly": {
+      "cities_trained": 10,
+      "anomalies_saved": 2000
+    },
+    "trend": {
+      "models_saved": 20,
+      "forecast_rows": 500,
+      "avg_temp_mae": 3.394
+    },
+    "correlation": {
+      "scopes": 11,
+      "top_pairs": [
+        "Temperature_C and Humidity_Pct: r = -0.502",
+        "Humidity_Pct and AQI: r = -0.001",
+        "Humidity_Pct and Pressure_hPa: r = +0.001",
+        "Pressure_hPa and AQI: r = +0.001",
+        "Pressure_hPa and Precipitation_mm: r = +0.001"
+      ]
+    },
+    "timestamp": {
+      "$date": "2026-12-05T07:26:19.342Z"
+    }
+  }
+]

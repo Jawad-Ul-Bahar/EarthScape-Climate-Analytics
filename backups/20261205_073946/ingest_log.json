@@ -1,0 +1,92 @@
+[
+  {
+    "_id": {
+      "$oid": "6b13b9cb98dee3a6c904907c"
+    },
+    "file_name": "sample_climate.json",
+    "format": "json",
+    "rows_in": 3,
+    "rows_out": 3,
+    "duplicates_removed": 0,
+    "values_filled": {
+      "Temperature_C": 1,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "values_clipped": {
+      "Temperature_C": 0,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "duration_sec": 0.27,
+    "timestamp": {
+      "$date": "2026-12-05T07:14:14.196Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13b9dde158e8a84ad9fe37"
+    },
+    "file_name": "sample_climate.nc",
+    "format": "netcdf",
+    "rows_in": 3,
+    "rows_out": 3,
+    "duplicates_removed": 0,
+    "values_filled": {
+      "Temperature_C": 1,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "values_clipped": {
+      "Temperature_C": 0,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "duration_sec": 0.22,
+    "timestamp": {
+      "$date": "2026-12-05T07:14:26.772Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13ba53de94bd6e9d50474f"
+    },
+    "file_name": "climate_data_20_lac.csv",
+    "format": "csv",
+    "rows_in": 2000000,
+    "rows_out": 2000000,
+    "duplicates_removed": 0,
+    "values_filled": {
+      "Temperature_C": 0,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "values_clipped": {
+      "Temperature_C": 0,
+      "Humidity_Pct": 0,
+      "Pressure_hPa": 0,
+      "Wind_Speed_kmh": 0,
+      "Precipitation_mm": 0,
+      "AQI": 0
+    },
+    "duration_sec": 99.88,
+    "timestamp": {
+      "$date": "2026-12-05T07:16:23.759Z"
+    }
+  }
+]

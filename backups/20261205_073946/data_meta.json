@@ -1,0 +1,31 @@
+[
+  {
+    "_id": "dataset_meta",
+    "total_records": 2000000,
+    "date_start": "2000-01-01",
+    "date_end": "2019-01-05",
+    "cities": [
+      "Faisalabad",
+      "Hyderabad",
+      "Islamabad",
+      "Karachi",
+      "Lahore",
+      "Multan",
+      "Peshawar",
+      "Quetta",
+      "Rawalpindi",
+      "Sialkot"
+    ],
+    "conditions": [
+      "Clear",
+      "Partly Cloudy",
+      "Cloudy",
+      "Rain",
+      "Haze",
+      "Thunderstorm",
+      "Fog"
+    ],
+    "loaded_at": "2026-12-05 07:20 UTC",
+    "source": "mapreduce"
+  }
+]

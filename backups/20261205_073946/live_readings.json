@@ -1,0 +1,342 @@
+[
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509a"
+    },
+    "Record_ID": 1796456280,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Faisalabad",
+    "Temperature_C": 16.04,
+    "Humidity_Pct": 65.8,
+    "Pressure_hPa": 1009.7,
+    "Wind_Speed_kmh": 8.2,
+    "Precipitation_mm": 0.0,
+    "AQI": 93,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.21684
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509b"
+    },
+    "Record_ID": 1796456281,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Hyderabad",
+    "Temperature_C": 17.97,
+    "Humidity_Pct": 62.4,
+    "Pressure_hPa": 1008.5,
+    "Wind_Speed_kmh": 9.0,
+    "Precipitation_mm": 0.0,
+    "AQI": 93,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.21247
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509c"
+    },
+    "Record_ID": 1796456282,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Islamabad",
+    "Temperature_C": 9.01,
+    "Humidity_Pct": 67.5,
+    "Pressure_hPa": 1015.0,
+    "Wind_Speed_kmh": 6.6,
+    "Precipitation_mm": 0.0,
+    "AQI": 95,
+    "Condition": "Partly Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.20295
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509d"
+    },
+    "Record_ID": 1796456283,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Karachi",
+    "Temperature_C": 16.81,
+    "Humidity_Pct": 71.5,
+    "Pressure_hPa": 1015.9,
+    "Wind_Speed_kmh": 12.6,
+    "Precipitation_mm": 1.12,
+    "AQI": 91,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.13492
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509e"
+    },
+    "Record_ID": 1796456284,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Lahore",
+    "Temperature_C": 14.55,
+    "Humidity_Pct": 71.1,
+    "Pressure_hPa": 1020.4,
+    "Wind_Speed_kmh": 11.0,
+    "Precipitation_mm": 0.0,
+    "AQI": 106,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.19052
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf6509f"
+    },
+    "Record_ID": 1796456285,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Multan",
+    "Temperature_C": 15.42,
+    "Humidity_Pct": 68.8,
+    "Pressure_hPa": 1013.8,
+    "Wind_Speed_kmh": 9.7,
+    "Precipitation_mm": 0.0,
+    "AQI": 140,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.19644
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf650a0"
+    },
+    "Record_ID": 1796456286,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Peshawar",
+    "Temperature_C": 9.86,
+    "Humidity_Pct": 70.9,
+    "Pressure_hPa": 1012.4,
+    "Wind_Speed_kmh": 14.6,
+    "Precipitation_mm": 0.0,
+    "AQI": 57,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.19118
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf650a1"
+    },
+    "Record_ID": 1796456287,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Quetta",
+    "Temperature_C": 5.81,
+    "Humidity_Pct": 74.0,
+    "Pressure_hPa": 1017.2,
+    "Wind_Speed_kmh": 16.3,
+    "Precipitation_mm": 0.0,
+    "AQI": 136,
+    "Condition": "Partly Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.19059
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf650a2"
+    },
+    "Record_ID": 1796456288,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Rawalpindi",
+    "Temperature_C": 22.68,
+    "Humidity_Pct": 70.2,
+    "Pressure_hPa": 1016.9,
+    "Wind_Speed_kmh": 36.2,
+    "Precipitation_mm": 0.0,
+    "AQI": 334,
+    "Condition": "Haze",
+    "is_anomaly": false,
+    "anomaly_score": 0.00161
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5b81ea800eabf650a3"
+    },
+    "Record_ID": 1796456289,
+    "timestamp": "2026-12-05 07:38:00",
+    "City": "Sialkot",
+    "Temperature_C": 15.93,
+    "Humidity_Pct": 64.0,
+    "Pressure_hPa": 1014.8,
+    "Wind_Speed_kmh": 15.8,
+    "Precipitation_mm": 0.19,
+    "AQI": 95,
+    "Condition": "Clear",
+    "is_anomaly": false,
+    "anomaly_score": 0.19782
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a4"
+    },
+    "Record_ID": 1796456290,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Faisalabad",
+    "Temperature_C": 16.82,
+    "Humidity_Pct": 56.6,
+    "Pressure_hPa": 1012.6,
+    "Wind_Speed_kmh": 14.9,
+    "Precipitation_mm": 0.0,
+    "AQI": 80,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.22666
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a5"
+    },
+    "Record_ID": 1796456291,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Hyderabad",
+    "Temperature_C": 14.84,
+    "Humidity_Pct": 61.3,
+    "Pressure_hPa": 1010.2,
+    "Wind_Speed_kmh": 14.7,
+    "Precipitation_mm": 0.0,
+    "AQI": 109,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.18472
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a6"
+    },
+    "Record_ID": 1796456292,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Islamabad",
+    "Temperature_C": 18.48,
+    "Humidity_Pct": 78.8,
+    "Pressure_hPa": 1017.8,
+    "Wind_Speed_kmh": 37.2,
+    "Precipitation_mm": 28.62,
+    "AQI": 305,
+    "Condition": "Rain",
+    "is_anomaly": true,
+    "anomaly_score": -0.10997
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a7"
+    },
+    "Record_ID": 1796456293,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Karachi",
+    "Temperature_C": 18.98,
+    "Humidity_Pct": 66.9,
+    "Pressure_hPa": 1016.8,
+    "Wind_Speed_kmh": 10.1,
+    "Precipitation_mm": 0.0,
+    "AQI": 72,
+    "Condition": "Partly Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.21905
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a8"
+    },
+    "Record_ID": 1796456294,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Lahore",
+    "Temperature_C": 13.77,
+    "Humidity_Pct": 65.4,
+    "Pressure_hPa": 1019.1,
+    "Wind_Speed_kmh": 10.3,
+    "Precipitation_mm": 0.27,
+    "AQI": 83,
+    "Condition": "Clear",
+    "is_anomaly": false,
+    "anomaly_score": 0.16534
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650a9"
+    },
+    "Record_ID": 1796456295,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Multan",
+    "Temperature_C": 38.61,
+    "Humidity_Pct": 61.3,
+    "Pressure_hPa": 1013.6,
+    "Wind_Speed_kmh": 38.1,
+    "Precipitation_mm": 0.0,
+    "AQI": 306,
+    "Condition": "Haze",
+    "is_anomaly": false,
+    "anomaly_score": 0.01997
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650aa"
+    },
+    "Record_ID": 1796456296,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Peshawar",
+    "Temperature_C": 13.75,
+    "Humidity_Pct": 64.7,
+    "Pressure_hPa": 1012.3,
+    "Wind_Speed_kmh": 9.3,
+    "Precipitation_mm": 0.0,
+    "AQI": 89,
+    "Condition": "Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.22672
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650ab"
+    },
+    "Record_ID": 1796456297,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Quetta",
+    "Temperature_C": 7.51,
+    "Humidity_Pct": 68.8,
+    "Pressure_hPa": 1007.3,
+    "Wind_Speed_kmh": 10.8,
+    "Precipitation_mm": 1.56,
+    "AQI": 120,
+    "Condition": "Clear",
+    "is_anomaly": false,
+    "anomaly_score": 0.14399
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650ac"
+    },
+    "Record_ID": 1796456298,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Rawalpindi",
+    "Temperature_C": 13.01,
+    "Humidity_Pct": 76.6,
+    "Pressure_hPa": 1011.5,
+    "Wind_Speed_kmh": 15.2,
+    "Precipitation_mm": 0.0,
+    "AQI": 127,
+    "Condition": "Partly Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.22044
+  },
+  {
+    "_id": {
+      "$oid": "6b13bf5d81ea800eabf650ad"
+    },
+    "Record_ID": 1796456299,
+    "timestamp": "2026-12-05 07:38:03",
+    "City": "Sialkot",
+    "Temperature_C": 16.4,
+    "Humidity_Pct": 60.7,
+    "Pressure_hPa": 1012.3,
+    "Wind_Speed_kmh": 19.1,
+    "Precipitation_mm": 0.33,
+    "AQI": 105,
+    "Condition": "Partly Cloudy",
+    "is_anomaly": false,
+    "anomaly_score": 0.17592
+  }
+]

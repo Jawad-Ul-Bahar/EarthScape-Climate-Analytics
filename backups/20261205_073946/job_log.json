@@ -1,0 +1,38 @@
+[
+  {
+    "_id": {
+      "$oid": "6b13bad62b2235049170430f"
+    },
+    "job": "avg",
+    "mode": "local",
+    "duration_sec": 64.28,
+    "output_file": "C:\\Users\\dell\\Desktop\\EarthScape-Climate-Analytics\\data\\processed\\results\\avg.tsv",
+    "timestamp": {
+      "$date": "2026-12-05T07:18:46.136Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13baea2b22350491704310"
+    },
+    "job": "extreme",
+    "mode": "local",
+    "duration_sec": 18.97,
+    "output_file": "C:\\Users\\dell\\Desktop\\EarthScape-Climate-Analytics\\data\\processed\\results\\extreme.tsv",
+    "timestamp": {
+      "$date": "2026-12-05T07:19:06.285Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb2c2b22350491704311"
+    },
+    "job": "corr",
+    "mode": "local",
+    "duration_sec": 66.19,
+    "output_file": "C:\\Users\\dell\\Desktop\\EarthScape-Climate-Analytics\\data\\processed\\results\\corr.tsv",
+    "timestamp": {
+      "$date": "2026-12-05T07:20:12.544Z"
+    }
+  }
+]

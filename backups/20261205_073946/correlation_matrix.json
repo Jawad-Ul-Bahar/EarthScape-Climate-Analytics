@@ -1,0 +1,266 @@
+[
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38aa"
+    },
+    "scope": "ALL",
+    "n": 2000000,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0008,
+      "Humidity_Pct|Precipitation_mm": -0.0001,
+      "Humidity_Pct|Pressure_hPa": 0.0007,
+      "Humidity_Pct|Wind_Speed_kmh": -0.0004,
+      "Precipitation_mm|AQI": -0.0002,
+      "Pressure_hPa|AQI": 0.0006,
+      "Pressure_hPa|Precipitation_mm": 0.0006,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0005,
+      "Temperature_C|AQI": 0.0005,
+      "Temperature_C|Humidity_Pct": -0.5025,
+      "Temperature_C|Precipitation_mm": -0.0004,
+      "Temperature_C|Pressure_hPa": -0.0003,
+      "Temperature_C|Wind_Speed_kmh": 0.0005,
+      "Wind_Speed_kmh|AQI": -0.0005,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0003
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38ab"
+    },
+    "scope": "Faisalabad",
+    "n": 200411,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0013,
+      "Humidity_Pct|Precipitation_mm": 0.003,
+      "Humidity_Pct|Pressure_hPa": 0.0013,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0016,
+      "Precipitation_mm|AQI": -0.0019,
+      "Pressure_hPa|AQI": -0.0035,
+      "Pressure_hPa|Precipitation_mm": -0.0021,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0019,
+      "Temperature_C|AQI": 0.0038,
+      "Temperature_C|Humidity_Pct": -0.4764,
+      "Temperature_C|Precipitation_mm": -0.0054,
+      "Temperature_C|Pressure_hPa": 0.0007,
+      "Temperature_C|Wind_Speed_kmh": 0.0003,
+      "Wind_Speed_kmh|AQI": -0.0006,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0039
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38ac"
+    },
+    "scope": "Hyderabad",
+    "n": 199743,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0043,
+      "Humidity_Pct|Precipitation_mm": 0.0017,
+      "Humidity_Pct|Pressure_hPa": 0.0028,
+      "Humidity_Pct|Wind_Speed_kmh": -0.001,
+      "Precipitation_mm|AQI": 0.0015,
+      "Pressure_hPa|AQI": 0.0026,
+      "Pressure_hPa|Precipitation_mm": -0.0003,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0032,
+      "Temperature_C|AQI": -0.0008,
+      "Temperature_C|Humidity_Pct": -0.4793,
+      "Temperature_C|Precipitation_mm": -0.0024,
+      "Temperature_C|Pressure_hPa": -0.0065,
+      "Temperature_C|Wind_Speed_kmh": 0.0001,
+      "Wind_Speed_kmh|AQI": -0.0024,
+      "Wind_Speed_kmh|Precipitation_mm": 0.0034
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38ad"
+    },
+    "scope": "Islamabad",
+    "n": 200206,
+    "pairs": {
+      "Humidity_Pct|AQI": 0.0001,
+      "Humidity_Pct|Precipitation_mm": -0.0019,
+      "Humidity_Pct|Pressure_hPa": 0.0023,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0013,
+      "Precipitation_mm|AQI": -0.0005,
+      "Pressure_hPa|AQI": 0.0024,
+      "Pressure_hPa|Precipitation_mm": 0.001,
+      "Pressure_hPa|Wind_Speed_kmh": 0.0029,
+      "Temperature_C|AQI": -0.0014,
+      "Temperature_C|Humidity_Pct": -0.4806,
+      "Temperature_C|Precipitation_mm": 0.0056,
+      "Temperature_C|Pressure_hPa": -0.0005,
+      "Temperature_C|Wind_Speed_kmh": -0.0008,
+      "Wind_Speed_kmh|AQI": -0.0028,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0023
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38ae"
+    },
+    "scope": "Karachi",
+    "n": 199512,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0019,
+      "Humidity_Pct|Precipitation_mm": -0.0027,
+      "Humidity_Pct|Pressure_hPa": 0.0016,
+      "Humidity_Pct|Wind_Speed_kmh": -0.0028,
+      "Precipitation_mm|AQI": -0.0019,
+      "Pressure_hPa|AQI": -0.0001,
+      "Pressure_hPa|Precipitation_mm": 0.0012,
+      "Pressure_hPa|Wind_Speed_kmh": 0.001,
+      "Temperature_C|AQI": 0.0018,
+      "Temperature_C|Humidity_Pct": -0.4803,
+      "Temperature_C|Precipitation_mm": 0.0021,
+      "Temperature_C|Pressure_hPa": -0.0036,
+      "Temperature_C|Wind_Speed_kmh": -0.0001,
+      "Wind_Speed_kmh|AQI": -0.0005,
+      "Wind_Speed_kmh|Precipitation_mm": 0.0011
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38af"
+    },
+    "scope": "Lahore",
+    "n": 200701,
+    "pairs": {
+      "Humidity_Pct|AQI": 0.0009,
+      "Humidity_Pct|Precipitation_mm": -0.0011,
+      "Humidity_Pct|Pressure_hPa": -0.0013,
+      "Humidity_Pct|Wind_Speed_kmh": -0.004,
+      "Precipitation_mm|AQI": 0.0008,
+      "Pressure_hPa|AQI": 0.0011,
+      "Pressure_hPa|Precipitation_mm": 0.0002,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0026,
+      "Temperature_C|AQI": -0.0002,
+      "Temperature_C|Humidity_Pct": -0.479,
+      "Temperature_C|Precipitation_mm": -0.0018,
+      "Temperature_C|Pressure_hPa": 0.001,
+      "Temperature_C|Wind_Speed_kmh": -0.0,
+      "Wind_Speed_kmh|AQI": 0.0033,
+      "Wind_Speed_kmh|Precipitation_mm": -0.002
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38b0"
+    },
+    "scope": "Multan",
+    "n": 200212,
+    "pairs": {
+      "Humidity_Pct|AQI": 0.0035,
+      "Humidity_Pct|Precipitation_mm": 0.0005,
+      "Humidity_Pct|Pressure_hPa": -0.0012,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0004,
+      "Precipitation_mm|AQI": -0.0013,
+      "Pressure_hPa|AQI": 0.0029,
+      "Pressure_hPa|Precipitation_mm": 0.0039,
+      "Pressure_hPa|Wind_Speed_kmh": 0.0011,
+      "Temperature_C|AQI": -0.0033,
+      "Temperature_C|Humidity_Pct": -0.4755,
+      "Temperature_C|Precipitation_mm": -0.0004,
+      "Temperature_C|Pressure_hPa": 0.0021,
+      "Temperature_C|Wind_Speed_kmh": 0.0023,
+      "Wind_Speed_kmh|AQI": -0.001,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0021
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38b1"
+    },
+    "scope": "Peshawar",
+    "n": 199918,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0031,
+      "Humidity_Pct|Precipitation_mm": -0.0059,
+      "Humidity_Pct|Pressure_hPa": -0.0021,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0024,
+      "Precipitation_mm|AQI": -0.0013,
+      "Pressure_hPa|AQI": 0.0014,
+      "Pressure_hPa|Precipitation_mm": 0.0011,
+      "Pressure_hPa|Wind_Speed_kmh": 0.0009,
+      "Temperature_C|AQI": 0.0009,
+      "Temperature_C|Humidity_Pct": -0.4783,
+      "Temperature_C|Precipitation_mm": 0.0018,
+      "Temperature_C|Pressure_hPa": 0.0012,
+      "Temperature_C|Wind_Speed_kmh": -0.0002,
+      "Wind_Speed_kmh|AQI": -0.0014,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0002
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38b2"
+    },
+    "scope": "Quetta",
+    "n": 199954,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0014,
+      "Humidity_Pct|Precipitation_mm": 0.0,
+      "Humidity_Pct|Pressure_hPa": 0.0008,
+      "Humidity_Pct|Wind_Speed_kmh": -0.0035,
+      "Precipitation_mm|AQI": 0.0016,
+      "Pressure_hPa|AQI": -0.0018,
+      "Pressure_hPa|Precipitation_mm": -0.0005,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0012,
+      "Temperature_C|AQI": 0.0037,
+      "Temperature_C|Humidity_Pct": -0.4763,
+      "Temperature_C|Precipitation_mm": -0.0006,
+      "Temperature_C|Pressure_hPa": 0.0024,
+      "Temperature_C|Wind_Speed_kmh": 0.0007,
+      "Wind_Speed_kmh|AQI": 0.0027,
+      "Wind_Speed_kmh|Precipitation_mm": -0.0034
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38b3"
+    },
+    "scope": "Rawalpindi",
+    "n": 199485,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0009,
+      "Humidity_Pct|Precipitation_mm": 0.0039,
+      "Humidity_Pct|Pressure_hPa": 0.0013,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0016,
+      "Precipitation_mm|AQI": -0.0004,
+      "Pressure_hPa|AQI": 0.0014,
+      "Pressure_hPa|Precipitation_mm": 0.0021,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0019,
+      "Temperature_C|AQI": 0.0014,
+      "Temperature_C|Humidity_Pct": -0.479,
+      "Temperature_C|Precipitation_mm": -0.001,
+      "Temperature_C|Pressure_hPa": -0.0008,
+      "Temperature_C|Wind_Speed_kmh": -0.0022,
+      "Wind_Speed_kmh|AQI": -0.001,
+      "Wind_Speed_kmh|Precipitation_mm": 0.0028
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b13bb473e807127b7cf38b4"
+    },
+    "scope": "Sialkot",
+    "n": 199858,
+    "pairs": {
+      "Humidity_Pct|AQI": -0.0007,
+      "Humidity_Pct|Precipitation_mm": 0.001,
+      "Humidity_Pct|Pressure_hPa": 0.0008,
+      "Humidity_Pct|Wind_Speed_kmh": 0.0009,
+      "Precipitation_mm|AQI": 0.0016,
+      "Pressure_hPa|AQI": -0.0001,
+      "Pressure_hPa|Precipitation_mm": -0.0006,
+      "Pressure_hPa|Wind_Speed_kmh": -0.0003,
+      "Temperature_C|AQI": 0.0007,
+      "Temperature_C|Humidity_Pct": -0.4777,
+      "Temperature_C|Precipitation_mm": -0.0004,
+      "Temperature_C|Pressure_hPa": 0.0018,
+      "Temperature_C|Wind_Speed_kmh": 0.0027,
+      "Wind_Speed_kmh|AQI": -0.0013,
+      "Wind_Speed_kmh|Precipitation_mm": 0.0032
+    }
+  }
+]

@@ -1,0 +1,50 @@
+# EarthScape with MongoDB, two web instances and Nginx load balancing.
+# Start:  docker compose up --build
+# Open:   http://localhost:8080
+# Set SECRET_KEY, ENCRYPTION_KEY, ADMIN_EMAIL and ADMIN_PASSWORD
+# in a .env file next to this file before starting.
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: earthscape-mongo
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  web1:
+    build: .
+    container_name: earthscape-web1
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/earthscape_db
+      MONGO_DB_NAME: earthscape_db
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  web2:
+    build: .
+    container_name: earthscape-web2
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/earthscape_db
+      MONGO_DB_NAME: earthscape_db
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: earthscape-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web1
+      - web2
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
