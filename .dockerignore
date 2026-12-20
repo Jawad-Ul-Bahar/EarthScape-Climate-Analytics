@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.git/
+.env
+data/raw/*
+data/processed/*
+dataset/
+logs/*
+ml/saved_models/*
+exports/

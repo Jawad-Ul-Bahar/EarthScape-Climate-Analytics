@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Environment variables and secrets - never commit real values
+.env
+*.pem
+*.key
+
+# Data files (the calibrated demo seed backup below is the exception)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+dataset/*
+!dataset/.gitkeep
+exports/
+
+# Logs and local backups; only the bundled demo seed is tracked
+logs/*
+!logs/.gitkeep
+backups/*
+!backups/20261205_073946/
+!backups/20261205_073946/*.json
+backups/20261205_073946/users.json
+backups/20261205_073946/login_attempts.json
+
+# Saved ML models
+ml/saved_models/*
+!ml/saved_models/.gitkeep
+
+# IDE
+.vscode/
+.idea/
