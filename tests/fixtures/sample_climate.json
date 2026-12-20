@@ -1,0 +1,38 @@
+[
+  {
+    "Record_ID": 1,
+    "Timestamp": "2018-01-01 00:00:00",
+    "City": "Lahore",
+    "Temperature_C": 12.5,
+    "Humidity_Pct": 68.0,
+    "Pressure_hPa": 1016.2,
+    "Wind_Speed_kmh": 8.4,
+    "Precipitation_mm": 0.0,
+    "AQI": 210,
+    "Condition": "Fog"
+  },
+  {
+    "Record_ID": 2,
+    "Timestamp": "2018-01-01 00:05:00",
+    "City": "Lahore",
+    "Temperature_C": null,
+    "Humidity_Pct": 69.0,
+    "Pressure_hPa": 1016.0,
+    "Wind_Speed_kmh": 9.0,
+    "Precipitation_mm": 0.0,
+    "AQI": 215,
+    "Condition": "Fog"
+  },
+  {
+    "Record_ID": 3,
+    "Timestamp": "2018-01-01 00:10:00",
+    "City": "Karachi",
+    "Temperature_C": 21.3,
+    "Humidity_Pct": 62.0,
+    "Pressure_hPa": 1014.5,
+    "Wind_Speed_kmh": 14.2,
+    "Precipitation_mm": 0.0,
+    "AQI": 110,
+    "Condition": "Clear"
+  }
+]
