@@ -1,0 +1,15 @@
+flask
+pymongo
+python-dotenv
+werkzeug
+cryptography>=51.0.0
+pandas
+numpy
+scikit-learn
+netCDF4
+plotly
+psutil
+joblib
+pytest
+waitress
+Pillow
