@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Alerts - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Manage / Alerts{% endblock %}
+{% block page_title %}Alerts{% endblock %}
+{% block page_purpose %}Create threshold rules and test them against station records to review alert events.{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <h2>Create alert rule</h2>
+    <span class="panel-note">Rules are saved to your account</span>
+  </div>
+
+  <form id="alert-form" novalidate>
+    <div class="sentence-builder">
+      <span>Notify me when</span>
+      <select id="al-metric" aria-label="Metric">
+        <option value="mean_temp">Mean temperature</option>
+        <option value="mean_humidity">Mean humidity</option>
+        <option value="mean_aqi">Mean AQI</option>
+        <option value="max_wind">Max wind speed</option>
+        <option value="total_precip">Total precipitation</option>
+      </select>
+      <span>in</span>
+      <select id="al-city" aria-label="City">
+        <option value="all">All cities</option>
+      </select>
+      <span>goes</span>
+      <select id="al-op" aria-label="Direction">
+        <option value=">">above</option>
+        <option value="<">below</option>
+      </select>
+      <input type="number" step="0.1" id="al-threshold" placeholder="26.5" aria-label="Threshold value" style="width: 100px;">
+      <span class="mono" id="al-unit">degrees C</span>
+    </div>
+    <div class="field-error" id="al-threshold-err"></div>
+
+    <div class="rule-preview" id="al-preview">Rule preview: Enter a numeric threshold above to preview this rule.</div>
+
+    <div class="filter-row" style="border: none; padding: 0; margin-bottom: 0; background: none;">
+      <div class="field">
+        <label for="al-severity">Severity</label>
+        <select id="al-severity" style="min-width: 120px;">
+          <option value="warn">Medium</option>
+          <option value="danger">High</option>
+          <option value="ok">Low</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="al-email">Email (optional)</label>
+        <input type="email" id="al-email" placeholder="notify@earthscape.org">
+        <div class="field-error" id="al-email-err"></div>
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary" id="al-submit">Save rule</button>
+        <div class="field-error"></div>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Active rules</h2>
+    <button type="button" class="btn btn-primary btn-small" id="al-check-now">Check now</button>
+  </div>
+  <div id="rules-container"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Alert event history</h2>
+    <button type="button" class="btn btn-small" id="al-clear-events">Clear history</button>
+  </div>
+  <div id="events-container"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Trend forecast - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Analyze / Trend forecast{% endblock %}
+{% block page_title %}Trend forecast{% endblock %}
+{% block page_purpose %}View 5-year temperature, AQI and rainfall projections from the best-performing ML model per city.{% endblock %}
+
+{% block content %}
+<div class="filter-row" id="forecast-filters">
+  <div class="field">
+    <label for="fc-city">City</label>
+    <select id="fc-city"></select>
+  </div>
+  <div class="field">
+    <label for="fc-metric">Metric</label>
+    <select id="fc-metric">
+      <option value="temperature">Temperature (degrees C)</option>
+      <option value="aqi">Mean AQI</option>
+      <option value="precipitation">Annual rainfall (mm)</option>
+    </select>
+  </div>
+  <span class="panel-note" id="fc-model-note" style="margin-left: auto;">Model comparison (3-year holdout MAE)</span>
+</div>
+
+<div class="filter-summary-bar">
+  <span id="fc-filter-summary">Showing Lahore, 2000 to 2023 projection</span>
+  <button type="button" class="text-link-btn hidden" id="fc-reset-filters">Reset filters</button>
+</div>
+
+<section class="panel" id="panel-forecast">
+  <div class="panel-header">
+    <h2 id="fc-chart-title">Temperature projection (2000 to 2023)</h2>
+    <div class="panel-actions">
+      <span class="mono" id="fc-slope-badge">-</span>
+      <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+      <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+    </div>
+  </div>
+  <div class="chart-about hidden" data-role="about"></div>
+  <div class="chart-box" id="chart-forecast"></div>
+  <div class="table-wrap hidden" id="table-forecast"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>All stations forecast summary</h2>
+    <span class="panel-note">Winning model per city (LinearRegression vs RandomForestRegressor)</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="forecast-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/forecast.js') }}"></script>
+{% endblock %}

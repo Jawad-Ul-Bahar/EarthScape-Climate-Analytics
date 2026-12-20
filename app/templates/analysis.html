@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Relationships - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Analyze / Relationships{% endblock %}
+{% block page_title %}Relationships{% endblock %}
+{% block page_purpose %}Measure correlations across all six climate metrics and inspect pairs on a scatter plot.{% endblock %}
+
+{% block content %}
+<div class="filter-row" id="analysis-filters">
+  <div class="field">
+    <label for="an-city">City</label>
+    <select id="an-city">
+      <option value="all">All cities</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="an-year-from">Year from</label>
+    <select id="an-year-from"></select>
+  </div>
+  <div class="field">
+    <label for="an-year-to">Year to</label>
+    <select id="an-year-to"></select>
+  </div>
+  <div class="field">
+    <label for="sc-x">X metric</label>
+    <select id="sc-x"></select>
+  </div>
+  <div class="field">
+    <label for="sc-y">Y metric</label>
+    <select id="sc-y"></select>
+  </div>
+</div>
+
+<div class="filter-summary-bar">
+  <span id="an-filter-summary">Showing All cities, 2000 to 2018</span>
+  <button type="button" class="text-link-btn hidden" id="an-reset-filters">Reset filters</button>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Correlation matrix</h2>
+    <span class="panel-note" id="corr-source-note">Pearson r (-1.0 to +1.0)</span>
+  </div>
+  <div id="corr-top-pairs" class="panel-note" style="margin-bottom: 10px;"></div>
+  <div class="table-wrap" id="corr-matrix-wrap"></div>
+</section>
+
+<section class="panel" id="panel-scatter">
+  <div class="panel-header">
+    <h2 id="scatter-title">Metric comparison</h2>
+    <div class="panel-actions">
+      <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+      <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+    </div>
+  </div>
+  <div class="chart-about hidden" data-role="about"></div>
+  <div class="chart-box" id="chart-scatter"></div>
+  <div class="table-wrap hidden" id="table-scatter"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

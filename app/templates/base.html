@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}EarthScape Climate Analytics{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    (function () {
+      if (localStorage.getItem('earthscape_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body data-role="{{ session.get('role', 'analyst') }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-title">EarthScape</div>
+          <div class="sidebar-brand-sub">Climate Analytics</div>
+        </div>
+
+        <div class="sidebar-search-wrap">
+          <input type="search" id="sidebar-search" class="sidebar-search" placeholder="Search pages or cities (/)" aria-label="Search pages or cities">
+          <div class="search-results hidden" id="sidebar-search-results" role="listbox"></div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <div class="nav-section-label">Monitor</div>
+          <a href="{{ url_for('main.overview') }}" class="nav-link {% if active_page == 'overview' %}active{% endif %}">Overview</a>
+          <a href="{{ url_for('main.explorer') }}" class="nav-link {% if active_page == 'explorer' %}active{% endif %}">Data table</a>
+          <a href="{{ url_for('main.extremes') }}" class="nav-link {% if active_page == 'extremes' %}active{% endif %}">Extreme events</a>
+          <a href="{{ url_for('main.live_feed') }}" class="nav-link {% if active_page == 'live' %}active{% endif %}">Live feed</a>
+
+          <div class="nav-section-label">Analyze</div>
+          <a href="{{ url_for('main.analysis') }}" class="nav-link {% if active_page == 'analysis' %}active{% endif %}">Relationships</a>
+          <a href="{{ url_for('main.forecast') }}" class="nav-link {% if active_page == 'forecast' %}active{% endif %}">Trend forecast</a>
+
+          <div class="nav-section-label">Manage</div>
+          <a href="{{ url_for('main.alerts') }}" class="nav-link {% if active_page == 'alerts' %}active{% endif %}">Alerts</a>
+          <a href="{{ url_for('main.support') }}" class="nav-link {% if active_page == 'support' %}active{% endif %}">Support</a>
+
+          {% if session.get('role') == 'admin' %}
+          <div id="admin-nav-group">
+            <div class="nav-section-label">Admin</div>
+            <a href="{{ url_for('main.admin_users') }}" class="nav-link {% if active_page == 'users' %}active{% endif %}">Users</a>
+            <a href="{{ url_for('main.admin_system') }}" class="nav-link {% if active_page == 'system' %}active{% endif %}">System</a>
+          </div>
+          {% endif %}
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-meta">
+          <div class="user-name" id="sidebar-user-name">{{ session.get('user_name', 'User') }}</div>
+          <div class="user-role" id="sidebar-user-role">{{ session.get('role', 'analyst')|capitalize }}</div>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="sidebar-action-btn" id="theme-toggle">Dark theme</button>
+          <a href="{{ url_for('main.profile') }}" class="sidebar-action-link">Profile</a>
+          <a href="{{ url_for('auth.logout') }}" class="sidebar-action-link" id="logout-link">Log out</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="mobile-topbar">
+        <span class="sidebar-brand-title">EarthScape Climate Analytics</span>
+        <button type="button" class="btn btn-small" id="menu-toggle">Menu</button>
+      </div>
+
+      <div class="page-wrap">
+        <header class="page-header">
+          <div>
+            <div class="page-breadcrumb">{% block page_breadcrumb %}{% endblock %}</div>
+            <h1>{% block page_title %}{% endblock %}</h1>
+            <p class="page-purpose">{% block page_purpose %}{% endblock %}</p>
+          </div>
+          <div class="page-header-right">
+            <div class="page-coverage" id="page-coverage">2,000,000 records | 2000-01-01 to 2019-01-05</div>
+            <button type="button" class="text-link-btn" id="glossary-open">Glossary</button>
+          </div>
+        </header>
+
+        {% if maintenance_notice %}
+        <div class="help-strip" role="status">
+          <span>Maintenance notice{% if maintenance_notice.date %} ({{ maintenance_notice.date }}){% endif %}: {{ maintenance_notice.text }}</span>
+        </div>
+        {% endif %}
+
+        <div class="help-strip hidden" id="first-use-help">
+          <span>Use the filters at the top. Every chart has a table view. Press / to search.</span>
+          <button type="button" class="btn btn-small" id="dismiss-help">Dismiss</button>
+        </div>
+
+        <div id="global-notice" class="hidden" role="status" aria-live="polite"></div>
+        <div id="global-status" class="hidden"></div>
+
+        <main class="page-content">
+          {% block content %}{% endblock %}
+        </main>
+
+        <footer class="page-footer">
+          EarthScape Climate Analytics - climate monitoring and analysis.
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <aside class="glossary-drawer" id="glossary-drawer" aria-label="Glossary" aria-hidden="true">
+    <div class="glossary-header">
+      <h2>Glossary</h2>
+      <button type="button" class="btn btn-small" id="glossary-close">Close</button>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">AQI</div>
+      <div class="glossary-def">Air Quality Index measuring particle and gas pollution; higher values mean worse air quality.</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">Anomaly</div>
+      <div class="glossary-def">A reading that sits unusually far from the normal seasonal or historical pattern for that station.</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">Correlation</div>
+      <div class="glossary-def">A number from -1 to +1 showing how strongly two weather metrics move together.</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">Trend slope</div>
+      <div class="glossary-def">The average rate of change per decade calculated by fitting a straight line through yearly means.</div>
+    </div>
+    <div class="glossary-item">
+      <div class="glossary-term">Linear baseline</div>
+      <div class="glossary-def">A simple straight-line projection used as a reference before applying machine learning forecasts.</div>
+    </div>
+  </aside>
+
+  <script src="{{ url_for('static', filename='js/layout.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

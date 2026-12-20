@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Profile - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Account / Profile{% endblock %}
+{% block page_title %}Profile{% endblock %}
+{% block page_purpose %}Update your display name or change your password.{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Account details</h2>
+    </div>
+    {% if name_msg %}
+    <div class="notice-bar">{{ name_msg }}</div>
+    {% endif %}
+    {% if name_err %}
+    <div class="error-line">{{ name_err }}</div>
+    {% endif %}
+    <form class="auth-form" method="post" action="{{ url_for('main.profile') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="name">
+      <div class="field">
+        <label for="prof-email">Email</label>
+        <input type="text" id="prof-email" value="{{ session.get('user_email', '') }}" disabled>
+      </div>
+      <div class="field">
+        <label for="prof-name">Full name</label>
+        <input type="text" id="prof-name" name="name" value="{{ session.get('user_name', '') }}" required>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Save name</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Change password</h2>
+    </div>
+    {% if pw_msg %}
+    <div class="notice-bar">{{ pw_msg }}</div>
+    {% endif %}
+    {% if pw_err %}
+    <div class="error-line">{{ pw_err }}</div>
+    {% endif %}
+    <form class="auth-form" method="post" action="{{ url_for('main.profile') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="password">
+      <div class="field">
+        <label for="prof-cur">Current password</label>
+        <input type="password" id="prof-cur" name="current_password" required>
+      </div>
+      <div class="field">
+        <label for="prof-new">New password</label>
+        <input type="password" id="prof-new" name="new_password" placeholder="At least 8 characters" required>
+      </div>
+      <div class="field">
+        <label for="prof-conf">Confirm new password</label>
+        <input type="password" id="prof-conf" name="confirm_password" required>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Update password</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

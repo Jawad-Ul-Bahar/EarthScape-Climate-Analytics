@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Data table - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Monitor / Data table{% endblock %}
+{% block page_title %}Data table{% endblock %}
+{% block page_purpose %}Filter, sort, inspect columns, and export yearly city records as CSV.{% endblock %}
+
+{% block content %}
+<div class="filter-row" id="explorer-filters">
+  <div class="field">
+    <label for="exp-city">City</label>
+    <select id="exp-city">
+      <option value="all">All cities</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="exp-year-from">Year from</label>
+    <select id="exp-year-from"></select>
+  </div>
+  <div class="field">
+    <label for="exp-year-to">Year to</label>
+    <select id="exp-year-to"></select>
+  </div>
+</div>
+
+<div class="filter-summary-bar">
+  <span id="exp-filter-summary">Showing All cities, 2000 to 2018</span>
+  <button type="button" class="text-link-btn hidden" id="exp-reset-filters">Reset filters</button>
+</div>
+
+<div class="table-toolbar">
+  <div class="columns-menu-wrap">
+    <button type="button" class="btn btn-small" id="exp-cols-btn">Columns</button>
+    <div class="columns-dropdown hidden" id="exp-cols-menu"></div>
+  </div>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <span class="panel-note" id="exp-export-note">Exports the 0 filtered rows</span>
+    <button type="button" class="btn btn-primary btn-small" id="exp-export">Export CSV</button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table" id="explorer-table">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="pagination-bar">
+  <span id="exp-range">Rows 0 of 0</span>
+  <div class="pagination-controls">
+    <label for="exp-page-size" class="muted" style="font-size:13px;">Rows per page</label>
+    <select id="exp-page-size" class="btn btn-small" style="min-height:32px;">
+      <option value="15">15</option>
+      <option value="25">25</option>
+      <option value="50">50</option>
+    </select>
+    <button type="button" class="btn btn-small" id="exp-first">First</button>
+    <button type="button" class="btn btn-small" id="exp-prev">Prev</button>
+    <span class="mono" id="exp-page-info">1 / 1</span>
+    <button type="button" class="btn btn-small" id="exp-next">Next</button>
+    <button type="button" class="btn btn-small" id="exp-last">Last</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}

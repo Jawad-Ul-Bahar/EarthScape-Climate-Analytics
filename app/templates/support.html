@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Support - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Manage / Support{% endblock %}
+{% block page_title %}Support{% endblock %}
+{% block page_purpose %}Report data issues, request help, and track responses from the support team.{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Submit ticket</h2>
+      <span class="panel-note">Saved to MongoDB</span>
+    </div>
+
+    <form class="auth-form" id="support-form" novalidate>
+      <div class="field">
+        <label for="sup-category">Category</label>
+        <select id="sup-category">
+          <option value="Data Issue">Data Issue</option>
+          <option value="Alert Configuration">Alert Configuration</option>
+          <option value="Dashboard Bug">Dashboard Bug</option>
+          <option value="Account Access">Account Access</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sup-subject">Subject</label>
+        <input type="text" id="sup-subject" placeholder="Short summary of the issue">
+        <div class="field-error" id="sup-subject-err"></div>
+      </div>
+
+      <div class="field">
+        <label for="sup-message">Message</label>
+        <textarea id="sup-message" placeholder="Describe what happened and which city or year was selected"></textarea>
+        <div class="field-error" id="sup-message-err"></div>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary" id="sup-submit">Submit ticket</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Submitted tickets</h2>
+      <span class="panel-note" id="sup-count">0 tickets</span>
+    </div>
+    <div id="tickets-container"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/support.js') }}"></script>
+{% endblock %}

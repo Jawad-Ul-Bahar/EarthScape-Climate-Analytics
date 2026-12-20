@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in - EarthScape Climate Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    (function () {
+      if (localStorage.getItem('earthscape_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-left">
+      <div>
+        <h1>EarthScape Climate Analytics</h1>
+        <p>Historical and sensor-based climate monitoring across 10 regional stations from 2000 to 2019.</p>
+      </div>
+      <svg class="auth-isobar" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 210 C90 190, 140 120, 230 130 C310 140, 350 90, 410 60" stroke="#4f606e" stroke-width="1"/>
+        <path d="M10 175 C80 155, 130 95, 220 105 C300 114, 345 70, 410 35" stroke="#4f606e" stroke-width="1"/>
+        <path d="M20 245 C110 220, 165 155, 250 160 C330 165, 365 120, 410 95" stroke="#3b4854" stroke-width="1"/>
+        <path d="M65 250 C145 235, 190 185, 275 190 C345 194, 375 155, 410 135" stroke="#3b4854" stroke-width="1"/>
+        <ellipse cx="215" cy="115" rx="68" ry="34" transform="rotate(-12 215 115)" stroke="#6da3c7" stroke-width="1" stroke-dasharray="3 3"/>
+        <ellipse cx="215" cy="115" rx="34" ry="17" transform="rotate(-12 215 115)" stroke="#6da3c7" stroke-width="1"/>
+      </svg>
+      <div class="muted mono" style="font-size: 12px;">EarthScape Climate Analytics</div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <div class="auth-sub">Enter your email and password.</div>
+
+        {% if errors.get('form') %}
+        <div class="error-line" role="alert">{{ errors['form'] }}</div>
+        {% endif %}
+
+        <form class="auth-form" id="login-form" method="post" action="{{ url_for('auth.login') }}" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" value="{{ email }}" placeholder="analyst@earthscape.org" required>
+            <div class="field-error" id="login-email-err">{{ errors.get('email', '') }}</div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="At least 8 characters" required>
+            <div class="field-error" id="login-password-err">{{ errors.get('password', '') }}</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+
+        <div class="auth-footer">
+          Need an account? <a href="{{ url_for('auth.register') }}">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Live feed - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Monitor / Live feed{% endblock %}
+{% block page_title %}Live feed{% endblock %}
+{% block page_purpose %}View incoming simulated sensor readings per station, updated every 5 seconds.{% endblock %}
+
+{% block content %}
+<div class="filter-row">
+  <div class="field">
+    <label for="live-city">City</label>
+    <select id="live-city">
+      <option value="Lahore">Lahore</option>
+      <option value="Faisalabad">Faisalabad</option>
+      <option value="Multan">Multan</option>
+      <option value="Islamabad">Islamabad</option>
+      <option value="Quetta">Quetta</option>
+      <option value="Peshawar">Peshawar</option>
+      <option value="Sialkot">Sialkot</option>
+      <option value="Hyderabad">Hyderabad</option>
+      <option value="Karachi">Karachi</option>
+      <option value="Rawalpindi">Rawalpindi</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="live-metric">Metric</label>
+    <select id="live-metric">
+      <option value="Temperature_C">Temperature (degrees C)</option>
+      <option value="Humidity_Pct">Humidity (percent)</option>
+      <option value="Pressure_hPa">Pressure (hPa)</option>
+      <option value="Wind_Speed_kmh">Wind speed (km/h)</option>
+      <option value="Precipitation_mm">Precipitation (mm)</option>
+      <option value="AQI">AQI</option>
+    </select>
+  </div>
+  <span class="panel-note" id="live-poll-note" style="margin-left: auto;">Polling every 5 seconds</span>
+</div>
+
+<div id="live-empty" class="empty-state hidden">
+  No live data. Run: <span class="mono">uv run python -m ingestion.stream_sim</span>
+</div>
+
+<section class="panel" id="panel-live-chart">
+  <div class="panel-header">
+    <h2 id="live-chart-title">Last 60 readings</h2>
+    <div class="panel-actions">
+      <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+      <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+    </div>
+  </div>
+  <div class="chart-about hidden" data-role="about"></div>
+  <div class="chart-box" id="chart-live"></div>
+  <div class="table-wrap hidden" id="table-live"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Latest reading per city</h2>
+    <span class="panel-note">Most recent sensor tick</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Timestamp</th>
+          <th class="num">Temp (C)</th>
+          <th class="num">Humidity (%)</th>
+          <th class="num">Pressure (hPa)</th>
+          <th class="num">Wind (km/h)</th>
+          <th class="num">Precip (mm)</th>
+          <th class="num">AQI</th>
+          <th>Condition</th>
+          <th>Anomaly</th>
+        </tr>
+      </thead>
+      <tbody id="live-tbody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

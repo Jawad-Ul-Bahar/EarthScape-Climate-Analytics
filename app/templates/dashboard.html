@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Overview - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Monitor / Overview{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block page_purpose %}Review temperature, air quality, and weather conditions across cities and years.{% endblock %}
+
+{% block content %}
+<div class="filter-row" id="overview-filters">
+  <div class="field">
+    <label for="ov-city">City</label>
+    <select id="ov-city">
+      <option value="all">All cities</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="ov-year-from">Year from</label>
+    <select id="ov-year-from"></select>
+  </div>
+  <div class="field">
+    <label for="ov-year-to">Year to</label>
+    <select id="ov-year-to"></select>
+  </div>
+</div>
+
+<div class="filter-summary-bar">
+  <span id="ov-filter-summary">Showing All cities, 2000 to 2018</span>
+  <span class="mono" id="ov-batch-stream"></span>
+  <button type="button" class="text-link-btn hidden" id="ov-reset-filters">Reset filters</button>
+</div>
+
+<section class="kpi-strip" aria-label="Summary metrics">
+  <div class="kpi-cell">
+    <div class="kpi-label">Total records</div>
+    <div class="kpi-value" id="kpi-records">-</div>
+    <div class="kpi-caption">Full dataset size across all stations</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Cities</div>
+    <div class="kpi-value" id="kpi-cities">-</div>
+    <div class="kpi-caption">Stations included in current filter</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Date range</div>
+    <div class="kpi-value" id="kpi-range" style="font-size: 15px;">-</div>
+    <div class="kpi-caption">Selected year span</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Mean temp (degrees C)</div>
+    <div class="kpi-value" id="kpi-temp">-</div>
+    <div class="kpi-caption">Average across selected rows</div>
+    <div class="kpi-compare" id="kpi-temp-cmp"></div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Highest mean temp</div>
+    <div class="kpi-value" id="kpi-high-temp">-</div>
+    <div class="kpi-caption" id="kpi-high-meta">Warmest station-year in filter</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Mean AQI</div>
+    <div class="kpi-value" id="kpi-aqi">-</div>
+    <div class="kpi-caption">Average air quality index</div>
+    <div class="kpi-compare" id="kpi-aqi-cmp"></div>
+  </div>
+</section>
+
+<section class="notable-box" aria-label="Notable this period">
+  <h2>Notable this period</h2>
+  <ul class="notable-list" id="notable-list"></ul>
+</section>
+
+<section class="panel" id="panel-temp-trend">
+  <div class="panel-header">
+    <h2>Yearly mean temperature (degrees C)</h2>
+    <div class="panel-actions">
+      <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+      <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+    </div>
+  </div>
+  <div class="chart-about hidden" data-role="about"></div>
+  <div class="chart-box" id="chart-temp-trend"></div>
+  <div class="table-wrap hidden" id="table-temp-trend"></div>
+</section>
+
+<h2 class="section-heading">More charts</h2>
+
+<div class="grid-2">
+  <section class="panel" id="panel-city-aqi">
+    <div class="panel-header">
+      <h2>Mean AQI by city</h2>
+      <div class="panel-actions">
+        <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+        <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+      </div>
+    </div>
+    <div class="chart-about hidden" data-role="about"></div>
+    <div class="chart-box" id="chart-city-aqi"></div>
+    <div class="table-wrap hidden" id="table-city-aqi"></div>
+  </section>
+
+  <section class="panel" id="panel-city-cond">
+    <div class="panel-header">
+      <h2>Condition share per city (percent)</h2>
+      <div class="panel-actions">
+        <button type="button" class="text-link-btn" data-action="about">About this chart</button>
+        <button type="button" class="text-link-btn" data-action="view-table">View as table</button>
+      </div>
+    </div>
+    <div class="chart-about hidden" data-role="about"></div>
+    <div class="chart-box" id="chart-city-cond"></div>
+    <div class="table-wrap hidden" id="table-city-cond"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Mean temperature by city and year (degrees C)</h2>
+    <span class="panel-note">Cell shading runs from cooler to warmer</span>
+  </div>
+  <div class="table-wrap" id="heat-table-wrap"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

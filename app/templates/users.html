@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Users - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Admin / Users{% endblock %}
+{% block page_title %}Users{% endblock %}
+{% block page_purpose %}Manage user accounts, roles, and active status in MongoDB.{% endblock %}
+
+{% block content %}
+<div id="users-container"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

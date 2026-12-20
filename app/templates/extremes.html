@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Extreme events - EarthScape Climate Analytics{% endblock %}
+{% block page_breadcrumb %}Monitor / Extreme events{% endblock %}
+{% block page_title %}Extreme events{% endblock %}
+{% block page_purpose %}Inspect threshold-exceeding weather events and IsolationForest ML anomalies.{% endblock %}
+
+{% block content %}
+<div style="display:flex; gap:8px; margin-bottom:12px;">
+  <button type="button" class="btn btn-primary btn-small" id="tab-rules">Rule-based</button>
+  <button type="button" class="btn btn-small" id="tab-ml">ML anomalies</button>
+</div>
+<p class="panel-note" id="ext-mode-note" style="margin-bottom: 12px;">Rule-based threshold detections from MapReduce.</p>
+
+<div class="filter-row" id="extremes-filters">
+  <div class="field">
+    <label for="ext-city">City</label>
+    <select id="ext-city">
+      <option value="all">All cities</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="ext-year-from">Year from</label>
+    <select id="ext-year-from"></select>
+  </div>
+  <div class="field">
+    <label for="ext-year-to">Year to</label>
+    <select id="ext-year-to"></select>
+  </div>
+  <div class="field" id="ext-type-wrap">
+    <label for="ext-type">Event type</label>
+    <select id="ext-type">
+      <option value="all">All types</option>
+    </select>
+  </div>
+</div>
+
+<div class="filter-summary-bar">
+  <span id="ext-filter-summary">Showing All cities, 2000 to 2018</span>
+  <button type="button" class="text-link-btn hidden" id="ext-reset-filters">Reset filters</button>
+</div>
+
+<div class="table-toolbar">
+  <div class="columns-menu-wrap">
+    <button type="button" class="btn btn-small" id="ext-cols-btn">Columns</button>
+    <div class="columns-dropdown hidden" id="ext-cols-menu"></div>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table" id="extremes-table">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="pagination-bar">
+  <span id="ext-range">Rows 0 of 0</span>
+  <div class="pagination-controls">
+    <label for="ext-page-size" class="muted" style="font-size:13px;">Rows per page</label>
+    <select id="ext-page-size" class="btn btn-small" style="min-height:32px;">
+      <option value="15">15</option>
+      <option value="25">25</option>
+      <option value="50">50</option>
+    </select>
+    <button type="button" class="btn btn-small" id="ext-first">First</button>
+    <button type="button" class="btn btn-small" id="ext-prev">Prev</button>
+    <span class="mono" id="ext-page-info">1 / 1</span>
+    <button type="button" class="btn btn-small" id="ext-next">Next</button>
+    <button type="button" class="btn btn-small" id="ext-last">Last</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/extremes.js') }}"></script>
+{% endblock %}
