@@ -38,13 +38,14 @@ with threshold alerts and a support system.
 - Admin pages for user management and system monitoring
 - Scheduled daily backup and weekly ML retraining
 - Database backup and restore scripts
-- Optional HTTPS, and Docker Compose with Nginx load balancing
+- Optional HTTPS support
 
 ## Built to a requirements specification
 
-EarthScape was built against a detailed software requirements
-specification for a climate agency monitoring system, and delivered as
-a complete, working product. Requirement coverage:
+EarthScape was built and submitted as a final-semester eProject
+against a detailed software requirements specification for a climate
+agency monitoring system, and delivered as a complete, working
+product. Requirement coverage:
 
 | Requirement | How it is covered |
 |---|---|
@@ -57,7 +58,7 @@ a complete, working product. Requirement coverage:
 | Interactive dashboards | Overview, data explorer with CSV export, extreme events, relationships and forecast pages |
 | Notifications and alerts | Configurable threshold alert rules with optional email notification |
 | Feedback and support | Support tickets with admin replies |
-| Reliability and operations | Scheduled backups, ML retraining, admin monitoring, optional HTTPS and Docker/Nginx deployment |
+| Reliability and operations | Scheduled backups, ML retraining, admin monitoring, optional HTTPS |
 
 ## About the demo data
 
@@ -252,25 +253,7 @@ python serve.py --cert cert.pem --key key.pem
 ```
 
 or set `SSL_CERT` and `SSL_KEY` in `.env`. Without a certificate the
-server runs on plain HTTP as before. For a public deployment, Nginx
-can terminate TLS in front of the app (see `nginx.conf`).
-
-## Docker and load balancing
-
-```
-docker compose up --build
-```
-
-This starts MongoDB, two web instances and Nginx load balancing
-between them at http://localhost:8080. Set `SECRET_KEY`,
-`ENCRYPTION_KEY`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` first,
-then create the admin user and load the demo data inside one web
-container:
-
-```
-docker compose exec web1 python scripts/setup_db.py
-docker compose exec web1 python scripts/load_data_if_empty.py
-```
+server runs on plain HTTP as before.
 
 ## Tableau, RStudio and Impala
 
