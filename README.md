@@ -40,6 +40,25 @@ with threshold alerts and a support system.
 - Database backup and restore scripts
 - Optional HTTPS, and Docker Compose with Nginx load balancing
 
+## Built to a requirements specification
+
+EarthScape was built against a detailed software requirements
+specification for a climate agency monitoring system, and delivered as
+a complete, working product. Requirement coverage:
+
+| Requirement | How it is covered |
+|---|---|
+| User authentication and authorization | Registration, login, admin/analyst roles, CSRF protection, login attempt limiting |
+| Data ingestion | CSV, JSON, NetCDF and satellite image ingestion with cleaning, validation and deduplication |
+| Scalable data storage | MongoDB with year/month partitioned processed data and optional HDFS storage |
+| Big data processing | Three MapReduce jobs (city averages, extreme events, correlation), local mode and Hadoop Streaming mode |
+| Real-time streaming | Live feed over Server-Sent Events with polling fallback, plus a stream simulator |
+| Machine learning | Isolation Forest anomaly detection, temperature/AQI/rainfall trend forecasting, Pearson correlation |
+| Interactive dashboards | Overview, data explorer with CSV export, extreme events, relationships and forecast pages |
+| Notifications and alerts | Configurable threshold alert rules with optional email notification |
+| Feedback and support | Support tickets with admin replies |
+| Reliability and operations | Scheduled backups, ML retraining, admin monitoring, optional HTTPS and Docker/Nginx deployment |
+
 ## About the demo data
 
 The bundled dataset is **synthetic demo data** (2,000,000 generated
